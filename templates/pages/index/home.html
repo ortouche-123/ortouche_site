@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}home{% endblock title %}
+{% block style %}
+    <link rel="stylesheet" href="{% static "css/index.css" %}">
+{% endblock style %}
+{% block main %}
+<section class="section1 flex sr-left ">
+    <video class="video_bg" autoplay loop muted playsinline>
+        <source src="{% static "img/0_Business_Women_3840x2160.mp4" %}" type="video/mp4">
+    Ton navigateur ne supporte pas la vidéo HTML5.
+    </video>
+    <div class="liens_utils flex">
+    <div class="lienA flex">
+        <a href="{% url 'index:contact' %}">Soumettre un projet</a>
+    </div>
+    <div class="lienB flex">
+        <img src="{% static "img/telephone_contact.svg" %}" alt="" srcset="">
+        <a href="tel:+22899701960">Nous contacter</a>
+    </div>
+    </div>
+</section>
+<section class="horizontal-section section2">
+    <!-- TRÈFLES -->
+    <div class="clover clover1 glow"></div>
+    <div class="clover clover2 glow"></div>
+
+    <div class="horizontal-wrapper">
+
+        <!-- SLIDE 1 -->
+        <div class="slide slide1">
+            <img src="{% static "img/Teamwork.png" %}" alt="">
+            <h5>Nous avons</h5>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide slide2">
+            <img src="{% static "img/Meet Online.png" %}" alt="">
+            <h5>bati notre réputation sur les</h5>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide slide3">
+            <img src="{% static "img/Brainstorming.png" %}" alt="">
+            <h5><span class="orange">résultats</span> de nos divers </h5>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide slide4">
+            <!-- <img src="/img/telephone_contact.svg" alt=""> -->
+            <h5>clients</h5>
+        </div>
+
+    </div>
+</section>
+<section class="section3 flex">
+    <div class="section_title flex">
+        <h5 id="landingText">Quelques réalisations de Ortouche</h5>
+    </div>
+
+    <!-- Avion -->
+    <div id="plane">
+        <div class="wing left"></div>
+        <div class="body"></div>
+        <div class="wing right"></div>
+    </div>
+    <div class="card_container flex">
+        <div class="card flex">
+            <div class="cardImg sr-left">
+                <img src="{% static "/img/ameroune.jpg" %}" alt="">
+            </div>
+            <div class="cardDescription sr-left">
+                <h5>CAMPAGNE PRESIDENTIELLE CAMEROUN 2025</h5>
+            </div>
+
+
+        </div>
+
+        <div class="card flex">
+            <div class="cardImg sr-right">
+                <img src="{% static "/img/Mask group.jpg" %}" alt="">
+            </div>
+            <div class="cardDescription sr-right">
+                <h5>PAMPHLET DE PRESENTATION PROJET CREPIA</h5>
+            </div>
+
+
+        </div>
+
+        <div class="card flex">
+            <div class="cardImg sr-left">
+                <img src="{% static "/img/campagne_municipale_togo_2025.jpg" %}" alt="">
+            </div>
+            <div class="cardDescription sr-left">
+                <h5>CAMPAGNE MUNICIPALE TOGO 2025</h5>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+{% endblock main %}
+{% block script %}
+<script src="{% static "js/index.js" %}"></script>
+{% endblock script %}

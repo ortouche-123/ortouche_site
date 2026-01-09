@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}campagnes{% endblock title %}
+{% block style %}
+    <link rel="stylesheet" href="{% static "css/campagne.css" %}">
+{% endblock style %}
+{% block main %}
+        <div class="header">
+            <h1>Nos campagnes</h1>
+
+            <form method="get" class="search-box">
+                <input type="text" name="q" placeholder="Rechercher..." value="{{ query }}">
+            </form>
+        </div>
+    <section class="bento-grid">
+
+    {% for media in medias %}
+    <article class="bento-item {% if media.is_large %}large{% endif %}">
+
+        {% if media.media_type == 'image' %}
+            <img src="{{ media.file.url }}">
+        {% else %}
+            <video src="{{ media.file.url }}" autoplay muted loop></video>
+        {% endif %}
+
+        <div class="overlay">
+            {{ media.title }} <br>
+            <small>{{ media.media_type }}</small>
+        </div>
+
+    </article>
+    {% empty %}
+        <p>Aucun média trouvé.</p>
+    {% endfor %}
+
+</section>
+{% endblock main %}
+{% block script %}
+<script src="{% static "js/campagne.js" %}"></script>
+{% endblock script %}

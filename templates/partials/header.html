@@ -1,0 +1,34 @@
+<header class="flex ">
+    {% load static %}
+    <div class="header1 active flex ">
+        <a href="{% url 'index:home' %}" class="page_logo">
+            <img src="{% static "img/Group 20.svg" %}" alt="" class="page_logo_img">
+        </a>
+        <div class="header_text flex">
+            <h5>
+                <a href="{% url 'index:error' %}">Consulting</a> /
+                <a href="{% url 'index:error' %}">First contact</a>
+            </h5>
+            <h5>
+                <a href="{% url 'index:error' %}" class="select">FR</a> /
+                <a href="{% url 'index:error' %}">EN</a>
+            </h5>
+            <a href="{% url 'index:error' %}" class="mode"></a>
+            <i class='bxr  bx-menu btn_menu'></i>
+        </div>
+    </div>
+    <div class="header2 active flex ">
+        <nav class="links">
+            <ul>
+                <li><a href="{% url 'index:error' %}">Nos services</a></li>
+                <li><a href="{% url 'index:campagnes' %}">Nos campagnes</a></li>
+                <li><a href="{% url 'index:error' %}">Découvrir Ortouche</a></li>
+                <li><a href="{% url 'index:contact' %}">Contact</a></li>
+                {% if user.is_superuser %}
+                    <li><a href="{% url 'index:post' %}">Poster</a></li>
+                {% endif %}
+            </ul>
+            <div class="souligner"></div>
+        </nav>
+    </div>
+</header>

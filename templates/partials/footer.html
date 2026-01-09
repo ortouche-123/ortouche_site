@@ -1,0 +1,58 @@
+<section id="footer" class="section4 active">
+    {% load static %}
+
+    <footer class="flex content from-left sr-right">
+        <div class="social-links  flex">
+            <a href="https://www.facebook.com/OrTouche" target="_blank" class="bx bxl-facebook"></a>
+            <a href="https://wa.me/99701960" target="_blank" class="bx bxl-whatsapp"></a>
+            <a href="https://twitter.com/" target="_blank" class="bx bxl-twitter"></a>
+            <a href="https://www.instagram.com/_ortouche" target="_blank" class="bx bxl-instagram"></a>
+        </div>
+        <div class="footer1 flex">
+            <div class="contact">
+                <h5>Contact</h5>
+                <ul>
+                    <li>Adresse:Lome-Togo</li>
+                    <li>Mail:ortouche0@gmail.com</li>
+                    <li>Tel:+228 99701960</li>
+                </ul>
+            </div>
+            <div class="ortouche flex">
+                <h5>Ortouche</h5>
+                <ul>
+                    <li><a href="{% url 'index:error' %}">Nos services</a></li>
+                    <li><a href="{% url 'index:campagnes' %}">Nos campagnes</a></li>
+                    <li><a href="{% url 'index:error' %}">Découvrir Ortouche</a></li>
+                    <li><a href="{% url 'index:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="offres">
+                <h5>Offres</h5>
+                <ul>
+                    <li>Design & Identité de marque</li>
+                    <li>Technologie & Intelligence artificielle</li>
+                    <li>Relations publiques & communication</li>
+                    <li>Production de contenus créatifs</li>
+                    <li>Marketing digital & stratégie</li>
+                    <li>Événementiel & expériences</li>
+                </ul>
+            </div>
+            <div class="investisseur">
+                <h5>Investisseurs</h5>
+                <ul>
+                    <li>Notre strategie</li>
+                    <li>Politique</li>
+                    <li>Mention legales</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer2 flex">
+            <div class="logo_footer">
+                <img src="{% static "img/Group 20.svg" %}" alt="">
+            </div>
+
+            <p>copyright&copy; <span id="year">{% now "Y" %}</span> &middot Ortouche Groupe <br> all rights reserved.</p>
+        </div>
+    </footer>
+</section>

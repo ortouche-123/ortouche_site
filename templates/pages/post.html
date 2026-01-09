@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Post{% endblock title %}
+{% block style %}
+    <link rel="stylesheet" href="{% static "css/post.css" %}">
+{% endblock style %}
+{% block main %}
+<form class="media-form" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <h2>Ajouter une publication</h2>
+    <p class="subtitle">Image ou vidéo</p>
+
+    <!-- TITLE -->
+    <div class="group">
+        <label for="id_title">Titre</label>
+        <input type="text" id="id_title" name="title" required>
+    </div>
+
+    <!-- MEDIA TYPE -->
+    <div class="group">
+        <label>Type de média</label>
+        <div class="radio-group">
+            <label>
+                <input type="radio" name="media_type" value="image" checked>
+                Image
+            </label>
+            <label>
+                <input type="radio" name="media_type" value="video">
+                Vidéo
+            </label>
+        </div>
+    </div>
+
+    <!-- FILE -->
+    <div class="upload-box">
+        <input type="file" id="id_file" name="file" accept="image/*,video/*">
+        <label for="id_file">
+            <strong>Choisir un fichier</strong>
+            <span></span>
+        </label>
+    </div>
+
+    <!-- TOGGLE -->
+    <div class="group switch-group">
+        <span>Afficher en grand format</span>
+
+        <label class="switch">
+            <input type="checkbox" name="is_large">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+
+
+    <button type="submit">Publier</button>
+</form>
+
+
+{% endblock main %}
+{% block script %}
+<script src="{% static "js/post.js" %}"></script>
+{% endblock script %}
